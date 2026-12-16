@@ -34,6 +34,30 @@ To build from the command line:
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 
+### Release build
+
+Build a signed release APK with a Java keystore:
+
+```bash
+keytool -genkeypair -v \
+  -keystore release.keystore \
+  -storepass android \
+  -alias androiddebugkey \
+  -keypass android \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000 \
+  -dname "CN=Car Mirror,O=Personal Debug,C=US"
+
+RELEASE_STORE_FILE="$PWD/release.keystore" \
+RELEASE_STORE_PASSWORD=android \
+RELEASE_KEY_ALIAS=androiddebugkey \
+RELEASE_KEY_PASSWORD=android \
+./gradlew assembleRelease
+```
+
+The signing values shown above are the default personal-debug values. Do not commit or redistribute the generated keystore or release key.
+
 The included install script can build and install to a configured device:
 
 ```bash
