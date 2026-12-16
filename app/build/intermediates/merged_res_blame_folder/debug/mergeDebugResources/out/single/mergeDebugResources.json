@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.example.carmirror.app-debug-25:/drawable_ic_launcher.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.carmirror.app-debug-25:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.example.carmirror.app-debug-25:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.example.carmirror.app-debug-25:/xml_automotive_app_desc.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/xml/automotive_app_desc.xml"
+    },
+    {
+        "merged": "com.example.carmirror.app-debug-25:/xml_touch_service_config.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/xml/touch_service_config.xml"
+    },
+    {
+        "merged": "com.example.carmirror.app-debug-25:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "com.example.carmirror.app-main-27:/drawable/ic_launcher_monochrome.xml"
+    }
+]

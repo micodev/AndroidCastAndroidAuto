@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#111827</color>
+    <string name="touch_service_desc">Debug only: turns taps and swipes from the car screen into touches on this phone.</string>
+    <style name="Theme.CarMirror" parent="Theme.AppCompat.Light.NoActionBar"/>
+</resources>
