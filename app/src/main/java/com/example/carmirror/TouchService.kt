@@ -49,6 +49,10 @@ class TouchService : AccessibilityService() {
         dispatch(path, durationMs, displayId)
     }
 
+    fun performBack(): Boolean = performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK)
+
+    fun performHome(): Boolean = performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_HOME)
+
     private fun dispatch(path: Path, durationMs: Long, displayId: Int) {
         val b = GestureDescription.Builder()
         if (displayId > 0 && Build.VERSION.SDK_INT >= 30) b.setDisplayId(displayId)

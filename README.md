@@ -6,13 +6,23 @@ Car Mirror is a personal Android debugging tool that mirrors a phone screen into
 
 ## What is included
 
+- Optional isolated display mode that launches another app directly on the car display
 - Phone-to-car `MediaProjection` screen capture
 - Android Auto template host integration
 - A car-side surface that preserves the phone aspect ratio
 - Tap forwarding to phone coordinates
 - Swipe and fling forwarding to the phone
+- Car-side Back and Home actions
 - A persistent foreground capture notification
 - Desktop Head Unit support with `ALLOW_ALL_HOSTS_VALIDATOR`
+
+## What may not work
+
+- Whether another app can be launched on a display created by this app depends on the Android version and phone maker. If the launch fails, the app offers mirror mode as a fallback.
+- Apps locked to portrait, and apps with DRM, may look wrong or show black frames on the car display.
+- Back and Home use Android accessibility global actions. Behavior can vary when an app is running on an isolated display.
+- Android Auto controls such as Exit and pan remain provided by the host and may sit on top of the picture.
+- This project does not remove Android Auto system restrictions or host-provided controls.
 
 ## Requirements
 

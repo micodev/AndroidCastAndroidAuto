@@ -103,7 +103,21 @@ class MainActivity : AppCompatActivity() {
                     .addCategory(Intent.CATEGORY_LAUNCHER)
                     .setClassName(ai.packageName, ai.name)
                 val err = MirrorBridge.launchOnDisplay(this, launch)
-                if (err != null) Toast.makeText(this, err, Toast.LENGTH_LONG).show()
+                if (err != null) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Launch failed")
+                        .setMessage("$err\n\nYou can fall back to mirror mode.")
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Use mirror mode") { _, _ ->
+                            MirrorBridge.setIsolatedPref(this, false)
+                            Toast.makeText(
+                                this,
+                                "Mirror mode enabled. Reconnect the car and start screen capture.",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                        .show()
+                }
             }
             .show()
     }

@@ -133,9 +133,15 @@ object MirrorBridge {
             ctx.startActivity(intent, opts.toBundle())
             null
         } catch (e: Exception) {
-            "Launch failed: ${e.message}"
+            "Launch failed on the car display: ${e.message ?: "the phone or Android version rejected it"}"
         }
     }
+
+    fun goBackOnDisplay(): Boolean =
+        TouchService.instance?.performBack() == true
+
+    fun goHomeOnDisplay(): Boolean =
+        TouchService.instance?.performHome() == true
 
     // ---- touch from the car -> touch on the phone ----
 

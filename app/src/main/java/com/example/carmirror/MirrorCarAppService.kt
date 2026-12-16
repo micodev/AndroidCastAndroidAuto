@@ -48,6 +48,18 @@ class MirrorScreen(ctx: CarContext) : Screen(ctx) {
         val actions = ActionStrip.Builder()
             .addAction(
                 Action.Builder()
+                    .setTitle("Back")
+                    .setOnClickListener { MirrorBridge.goBackOnDisplay() }
+                    .build()
+            )
+            .addAction(
+                Action.Builder()
+                    .setTitle("Home")
+                    .setOnClickListener { MirrorBridge.goHomeOnDisplay() }
+                    .build()
+            )
+            .addAction(
+                Action.Builder()
                     .setTitle("Exit")
                     .setOnClickListener { carContext.finishCarApp() }
                     .build()
