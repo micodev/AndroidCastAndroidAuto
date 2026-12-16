@@ -1,52 +1,97 @@
-# Car Mirror (debug)
+# Car Mirror
 
-Car Mirror is a personal Android debugging tool that mirrors a phone screen into Android Auto or the Android Auto Desktop Head Unit, and sends supported taps and swipes back to the phone.
+Put a phone app on your Android Auto display for **personal testing and debugging**.
+Launch apps on an isolated car display, or fall back to mirroring your phone.
 
-> Personal debug build only. Do not use while driving.
+> Please stay focused on the road. This is a debug tool, not for use while driving.
 
-## What is included
+⭐ If Car Mirror helps you, [give the project a star](https://github.com/micodev/AndroidCastAndroidAuto).
+Have an idea or need a feature? [Open an issue](https://github.com/micodev/AndroidCastAndroidAuto/issues/new)
+and tell us what would make it more useful.
 
-- Optional isolated display mode that launches another app directly on the car display
-- Phone-to-car `MediaProjection` screen capture
-- Android Auto template host integration
-- A car-side surface that preserves the phone aspect ratio
-- Tap forwarding to phone coordinates
-- Swipe and fling forwarding to the phone
-- Car-side Back and Home actions
-- A persistent foreground capture notification
-- Desktop Head Unit support with `ALLOW_ALL_HOSTS_VALIDATOR`
+## Get started
+
+You’ll need an Android 8.0+ phone, Android Auto, and a debug APK. The latest APK is on
+[GitHub Releases](https://github.com/micodev/AndroidCastAndroidAuto/releases/latest).
+
+1. In Android Auto, tap **Version** 10 times to open developer settings.
+2. Enable **Unknown sources** in those settings.
+3. Install and open Car Mirror.
+4. Tap **Accessibility settings** and enable **Car Mirror (debug)**. This lets the car send taps and swipes to the phone.
+5. Connect to Android Auto and open **Car Mirror** from its navigation apps.
+6. On your phone, choose an app with **Launch app on car display**.
+
+That’s it! The app should appear on the car display while your phone remains available.
+If that app can’t launch on your phone’s virtual display, choose **Use mirror mode** when
+prompted, reconnect to Car Mirror, and tap **Start screen capture**. Accept Android’s
+screen-capture prompt.
+
+## Choose a display mode
+
+- **Isolated display (recommended):** opens a selected app on the car display. No screen-capture prompt is needed.
+- **Mirror mode:** shows the phone screen on the car. Android asks permission before every capture session.
+
+Turn the phone to landscape for a wider image. In mirror mode, the picture keeps its
+aspect ratio, so you may see empty space at the edges.
+
+## Touch and navigation
+
+- Tap the car display to tap the matching spot in the app.
+- For swipes, select Android Auto’s **pan** (hand) control first, then swipe.
+- Use the car-side **Back** and **Home** actions to navigate; **Exit** closes Car Mirror.
+- Keep the accessibility service enabled for touch and navigation actions.
 
 ## What may not work
 
-- Whether another app can be launched on a display created by this app depends on the Android version and phone maker. If the launch fails, the app offers mirror mode as a fallback.
-- Apps locked to portrait, and apps with DRM, may look wrong or show black frames on the car display.
-- Back and Home use Android accessibility global actions. Behavior can vary when an app is running on an isolated display.
-- Android Auto controls such as Exit and pan remain provided by the host and may sit on top of the picture.
-- This project does not remove Android Auto system restrictions or host-provided controls.
+Android and phone makers differ, so results can vary:
 
-## Requirements
+- Launching another app on a virtual display depends on Android version, device maker, and the app. If launch fails, Car Mirror offers mirror mode instead.
+- Portrait-only apps may look awkward on a wide car display.
+- DRM-protected content or apps using `FLAG_SECURE` may appear black.
+- Back and Home behavior can vary for apps running on an isolated display.
+- Android Auto’s own controls, such as Exit and pan, stay visible and may overlap the picture.
 
-- Android phone on Android 8.0 (API 26) or newer
-- Android Studio or an Android SDK/Gradle installation
-- Android Auto developer mode
-- USB debugging for a phone/device build
-- Optional: Android Auto Desktop Head Unit Emulator
+Car Mirror can’t bypass Android Auto’s system restrictions or remove host controls.
+
+## Try it without a car
+
+You can test with Android Auto’s Desktop Head Unit (DHU):
+
+1. In Android Studio **SDK Manager → SDK Tools**, install **Android Auto Desktop Head Unit Emulator**.
+2. Enable Android Auto developer settings on your phone and start the head unit server.
+3. Forward the DHU connection:
+
+   ```bash
+   adb forward tcp:5277 tcp:5277
+   ```
+
+4. Run the Desktop Head Unit binary and open **Car Mirror**.
 
 ## Build and install
 
-Open this folder in Android Studio, sync Gradle, and run the `app` configuration.
-
-To build from the command line:
+Open the project in Android Studio and run the `app` configuration, or build from a shell:
 
 ```bash
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
+To install with the included script:
 
-### Release build
+```bash
+./build_and_install.sh
+```
 
-Build a signed release APK with a Java keystore:
+Pass an ADB device ID if you have more than one device connected:
+
+```bash
+adb devices
+./build_and_install.sh <adb-device-id>
+```
+
+### Build a signed release
+
+For personal testing only, create a local keystore and build:
 
 ```bash
 keytool -genkeypair -v \
@@ -66,131 +111,52 @@ RELEASE_KEY_PASSWORD=android \
 ./gradlew assembleRelease
 ```
 
-The signing values shown above are the default personal-debug values. Do not commit or redistribute the generated keystore or release key.
+These are public, default debug credentials—not secure production signing keys.
+Never use them for a public app or commit/share your private keystore.
 
-The included install script can build and install to a configured device:
+## Troubleshooting
 
-```bash
-./build_and_install.sh
-```
+| What you see | Things to try |
+| --- | --- |
+| Car Mirror is missing from Android Auto | Check **Unknown sources**, reconnect the phone, and restart Android Auto. |
+| The car picture is black | The source app may block capture with DRM or `FLAG_SECURE`. Try a different app or display mode. |
+| Taps don’t reach the phone | Enable the **Car Mirror (debug)** accessibility service. |
+| Swipes don’t work | Select the pan (hand) control in Android Auto before swiping. |
+| The screen looks stretched or rotated | Rotate the phone and reopen Car Mirror. The picture preserves its aspect ratio. |
+| No screen-capture prompt appears | Mirror mode only: grant notification permission on Android 13+ and try again. |
+| Capture stops unexpectedly | Reopen Car Mirror and start a fresh capture session. Check battery/background restrictions if it repeats. |
+| DHU won’t connect | Confirm the head unit server is running, then retry `adb forward tcp:5277 tcp:5277`. |
+| Launching an app fails | Use the offered mirror-mode fallback; virtual display support varies by device and app. |
 
-To pass a specific device ID:
-
-```bash
-./build_and_install.sh <adb-device-id>
-```
-
-You can list connected device IDs with:
-
-```bash
-adb devices
-```
-
-## Phone setup
-
-1. Open Android Auto and tap **Version** 10 times.
-2. Open Android Auto developer settings and enable **Unknown sources**.
-3. Enable developer options where required by the Android Auto build.
-4. Open the app and select **Accessibility settings**.
-5. Enable **Car Mirror (debug)**.
-6. Return to the app and select **Start screen capture**.
-7. Accept the system media projection prompt.
-8. Connect the phone to the car or start the Desktop Head Unit, then open **Car Mirror** in Android Auto navigation apps.
-
-Landscape phone orientation produces the largest image on many car displays.
-
-## Desktop Head Unit setup
-
-1. Open Android Studio's SDK Manager.
-2. Install **Android Auto Desktop Head Unit Emulator** under SDK Tools.
-3. Enable Android Auto developer settings on the phone.
-4. Start the head unit server.
-5. Forward the emulator port:
-
-   ```bash
-   adb forward tcp:5277 tcp:5277
-   ```
-
-6. Run the Desktop Head Unit binary.
-7. Open **Car Mirror** in the emulator.
-
-## Touch behavior
-
-- **Tap:** forwarded directly to the corresponding phone coordinate.
-- **Swipe:** enable the map **pan** action in Android Auto, then swipe on the car surface.
-- **Fling:** forwarded as a centered swipe using the fling velocity.
-- **Letterboxing:** phone coordinates are calculated from the car surface while preserving the aspect ratio.
-
-The accessibility service must remain enabled for touch forwarding. It has no app UI or network traffic.
-
-## Debug and diagnose
-
-Capture all app logs:
+### Useful Android logs
 
 ```bash
-adb logcat | grep -i "carmirror"
-```
+# Car Mirror logs
+adb logcat -v time | grep -i "carmirror"
 
-Capture Android Auto and AndroidX Car App logs:
-
-```bash
+# Android Auto and car app surface logs
 adb logcat -v time | grep -Ei "AndroidAuto|CarApp|CarContext|Surface"
-```
 
-Check app and package state:
-
-```bash
+# App, foreground service, and accessibility state
 adb shell dumpsys package com.example.carmirror
-adb shell dumpsys notification
 adb shell dumpsys activity services com.example.carmirror
-```
-
-Check accessibility service state:
-
-```bash
-adb shell settings get secure enabled_accessibility_services
 adb shell dumpsys accessibility
 ```
 
-Reinstall the debug APK:
+## A few implementation notes
 
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+- `MainActivity.kt` handles mode settings, app launching, and capture consent.
+- `MirrorBridge.kt` manages the car display, screen surface, and touch mapping.
+- `CaptureService.kt` owns the foreground screen-capture session.
+- `MirrorCarAppService.kt` connects Car Mirror to Android Auto’s navigation surface.
+- `TouchService.kt` forwards car input using Android accessibility actions.
 
-Reset projection/capture state by stopping the app, reopening it, and starting capture again.
+Car Mirror does not upload screen, touch, or log data. Screen capture only starts after
+you accept Android’s permission prompt. This is a personal debug project; it accepts
+Android Auto hosts for local testing and is not production-hardened.
 
-## Common problems
+## Thanks for helping it grow
 
-| Problem | Debug action |
-| --- | --- |
-| App does not appear in Android Auto | Confirm Unknown sources, navigation category support, and host/phone pairing. Restart Android Auto and reconnect. |
-| Blank or black picture | The source app may set `FLAG_SECURE` or use DRM. Try a system screen or a capture-compatible app. |
-| Phone surface is rotated incorrectly | Rotate the phone and restart the car app; the projection uses the car surface dimensions. |
-| Taps do not arrive | Enable the **Car Mirror (debug)** accessibility service and accept the Android system permission. |
-| Swipes do not arrive | Select the pan (hand) action on the Android Auto map controls before swiping. |
-| Car surface is stretched | This build preserves aspect ratio with letterboxing. Confirm the source phone and car surface dimensions in logs. |
-| Capture prompt does not appear | Grant notification permission on Android 13+, then reopen **Start screen capture**. |
-| Foreground capture stops | Check battery optimization and app background restrictions, or watch for `MediaProjection.onStop()`. |
-| DHU cannot connect | Reinstall/enable DHU components and rerun `adb forward tcp:5277 tcp:5277`. |
-
-## Runtime architecture
-
-- `MainActivity.kt`: launches capture and opens Android/accessibility settings.
-- `CaptureService.kt`: owns the foreground service and `MediaProjection` lifecycle.
-- `MirrorBridge.kt`: attaches the projection to the car `Surface`, resizes the virtual display, and maps car touches to phone gestures.
-- `MirrorCarAppService.kt`: registers the navigation app host and surface callbacks.
-- `TouchService.kt`: dispatches taps and swipe gestures through Android Accessibility.
-
-The projection is released by `CaptureService.onDestroy()` or `MediaProjection.Callback.onStop()`. Android 14+ requires callback registration before creating the virtual display.
-
-## Security and privacy
-
-- No image, touch, or log data is uploaded by this project.
-- Media projection records the phone screen only after the user explicitly accepts the Android consent dialog.
-- `HostValidator.ALLOW_ALL_HOSTS_VALIDATOR` is enabled for local debugging and sideloaded hosts. It is not production-hardening.
-- The app uses `android:allowBackup="false"` and is intended for personal debugging.
-
-## Launcher icon
-
-The launcher combines a dark automotive instrument background, a mirrored screen, a play control, and a red lower edge. It is available as an adaptive Android launcher icon, with a monochrome variant for themed launchers and notifications.
+Found it useful? A ⭐ [star on GitHub](https://github.com/micodev/AndroidCastAndroidAuto)
+helps others discover the project. Missing something? [Request a feature](https://github.com/micodev/AndroidCastAndroidAuto/issues/new)
+or report a bug—specific device and Android version details are especially helpful.
